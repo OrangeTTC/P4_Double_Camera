@@ -1,0 +1,57 @@
+menu "Example Configuration"
+    
+    config EXAMPLE_CAMERA_VIDEO_BUFFER_NUMBER
+        int "Camera video buffer number"
+        default 2
+        range 2 8
+        help
+            Number of video buffers for the camera sensor.
+            
+            More buffers provide better performance and reduce frame drops,
+            but consume more memory. Recommended range: 2-4 buffers.
+
+    config EXAMPLE_JPEG_COMPRESSION_QUALITY
+        int "JPEG compression quality (%)"
+        default 80
+        range 1 100
+        help
+            JPEG compression quality percentage (1-100).
+            Higher values produce better image quality but larger data streams.
+            Recommended: 80 for balanced quality and performance.
+
+    config EXAMPLE_HTTP_PART_BOUNDARY
+        string "HTTP part boundary"
+        default "123456789000000000000987654321"
+        help
+            HTTP multipart boundary string used for MJPEG streaming.
+
+    config EXAMPLE_MDNS_INSTANCE
+        string "mDNS instance"
+        default "esp-camera"
+        help
+            mDNS instance name for service discovery.
+
+    config EXAMPLE_MDNS_HOST_NAME
+        string "mDNS host name"
+        default "esp-camera"
+        help
+            mDNS host name - access via http://esp-camera.local
+
+endmenu
+
+menu "MIPI Camera (CSI)"
+
+    config CAMERA_USED_LDO_CHAN_ID
+        int "MIPI PHY LDO channel ID"
+        default 3
+        help
+            LDO channel ID used to power the MIPI PHY. Default matches ESP-IDF example.
+
+    config CAMERA_USED_LDO_VOLTAGE_MV
+        int "MIPI PHY LDO voltage (mV)"
+        default 2500
+        range 0 3300
+        help
+            Voltage (mV) used to power the MIPI PHY. Default matches ESP-IDF example.
+
+endmenu

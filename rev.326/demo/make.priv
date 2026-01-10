@@ -1,0 +1,59 @@
+TOOLCHAINSTOP=/home/song/ToolChains
+WEBRTCROOT=/home/song/Tange/tgwebrtc
+
+ifeq ($(ARCH),liteos)
+#LITEOSTOPDIR=/home/song/LiteOS/Hi3518EV300_MobileCam_SDK_V1.0.1.0/osdrv/platform/liteos/liteos
+LITEOSTOPDIR=/home/song/LiteOS/Hi3518EV300_SHC_SDK_V1.0.0.5/depends/Hi3516EV200_SDK_V5.0.1.2/osdrv/platform/liteos/liteos
+WIFIBOTHWAYDIR=/home/song/LiteOS/Hi3518EV300_SHC_SDK_V1.0.0.5/depends/wifi_bothway
+endif
+
+ifeq ($(ARCH),liteos_3_3_1)
+LITEOSTOPDIR=/home/song/LiteOS/Hi3518EV300_Hi3861L_SHC_V5.0.0.2/depends/Hi3516EV200_SDK_V5.0.1.3/osdrv/platform/liteos/liteos/
+endif
+    
+ifeq ($(ARCH),ac57)
+TOOLPATH=/opt/jieli/pi32v2/bin/
+#SDKPATH=/mnt/d/JL/AC57xx_release_sdk_V3.0.0.icam-ipc
+AC57SDKV25PATH=/mnt/d/JL/AC57XX-WIFI-SDK-release_V2.5-20201120.icam
+#AC57SDKV300PATH=/mnt/d/JL/AC57xx_release_sdk_V3.0.0.icam-ipc
+#AC57SDKV310PATH=/mnt/d/JL/AC57xx_release_sdk_V3.1.0
+AC57SDKV310PATH=/mnt/d/JL/lockbell-demo-5713x3861l.sdkv3.1.0
+endif
+
+ifeq ($(ARCH),ac79)
+#TOOLPATH=/opt/jieli/pi32v2/bin/
+TOOLPATH=$(HOME)/ToolChains/jieli/pi32v2/bin/
+#SDKPATH=/mnt/e/JL/ac79-v103
+SDKPATH=/mnt/d/JL/fw-AC79_AIoT_SDK
+endif
+
+ifeq ($(ARCH),gk7202_liteos)
+LITEOSTOPDIR=/home/song/Goke/gk7202_rtos/kernel/liteos
+endif
+
+ifeq ($(ARCH),hi3516dv300_liteos)
+LITEOSTOPDIR=/home/song/Hisi/Hi3516DV300/liteos
+endif
+
+ifeq ($(ARCH),hi3861)
+HI3861SDKTOP=/home/song/Hisi/Hi3861LV100R001C00SPC030
+endif
+
+ifeq ($(ARCH),aiw4211)
+AIW4211SDKTOP=/home/song/Aich/AIW4211/AIW4211/sdk
+endif
+
+ifeq ($(ARCH),aiw626x)
+AIW626XSDKTOP=/mnt/d/Schema/Aich/AiW626X/AiW626XV10R012C01SPC012
+endif
+
+ifeq ($(ARCH),ak37e)
+AK37E_SDK:=/home/song/AK37E_SDK_V2.01
+endif
+
+ifeq ($(ARCH),txw81x)
+#build in cygwin
+SDKPATH=d:/Schema/TaiXin/TXW81x_SDK-v2.5.1.7-26864/TXW81x_SDK-v2.5.1.7-26864
+endif
+
+ANDROID_NDK_TOP=/opt/android-ndk-r25b
